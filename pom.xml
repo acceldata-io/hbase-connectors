@@ -143,10 +143,10 @@
     <audience-annotations.version>0.5.0</audience-annotations.version>
     <junit.version>4.13.2</junit.version>
     <mockito.version>4.11.0</mockito.version>
-    <hbase-thirdparty.version>4.1.13</hbase-thirdparty.version>
+    <hbase-thirdparty.version>4.1.15</hbase-thirdparty.version>
     <!-- Must match the version in hbase-thirdparty above ! -->
-    <thirdparty.protobuf.version>4.30.2</thirdparty.protobuf.version>
-    <protobuf.version>4.30.2</protobuf.version>
+    <thirdparty.protobuf.version>4.36.2</thirdparty.protobuf.version>
+    <protobuf.version>4.36.2</protobuf.version>
     <hadoop-two.version>2.10.0</hadoop-two.version>
     <hadoop-three.version>3.3.6.3.3.6.7-SNAPSHOT</hadoop-three.version>
     <hadoop.version>${hadoop-three.version}</hadoop.version>
@@ -320,6 +320,11 @@
       <dependency>
         <groupId>org.apache.hbase.thirdparty</groupId>
         <artifactId>hbase-shaded-miscellaneous</artifactId>
+        <version>${hbase-thirdparty.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.hbase.thirdparty</groupId>
+        <artifactId>hbase-shaded-netty</artifactId>
         <version>${hbase-thirdparty.version}</version>
       </dependency>
       <dependency>
