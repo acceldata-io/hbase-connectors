@@ -145,9 +145,17 @@
     <junit.version>4.13.2</junit.version>
     <mockito.version>4.11.0</mockito.version>
     <hbase-thirdparty.version>4.1.15</hbase-thirdparty.version>
-    <!-- Must match the version in hbase-thirdparty above ! -->
+    <!-- Must match the protobuf version shaded by hbase-thirdparty above.
+         Used only to generate hbase-spark-protocol, which is then relocated
+         under org.apache.hbase.thirdparty. -->
     <thirdparty.protobuf.version>4.36.2</thirdparty.protobuf.version>
-    <protobuf.version>4.36.2</protobuf.version>
+    <!-- Unshaded protobuf packaged with the connector. Must stay on HBase's
+         external protobuf (2.5.0). hbase-protocol classes such as
+         AuthenticationProtos call the three-argument
+         FileDescriptor.internalBuildGeneratedFileFrom, which Protobuf 4.x
+         removed. Shipping protobuf-java 4.x beside hbase-protocol fails HBase
+         authentication with NoSuchMethodError (ODP-8984). -->
+    <protobuf.version>2.5.0</protobuf.version>
     <hadoop-two.version>2.10.0</hadoop-two.version>
     <hadoop-three.version>3.3.6.${odp.release.version}</hadoop-three.version>
     <hadoop.version>${hadoop-three.version}</hadoop.version>
